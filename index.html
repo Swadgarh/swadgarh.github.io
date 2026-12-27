@@ -1,0 +1,1252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SwadGarh — Authentic Chhattisgarhi Snacks from Raigarh</title>
+  <meta name="description" content="Handcrafted Chhattisgarhi snacks from Raigarh — Classic Thethari, Jaggery Khurmi, Crispy Saloni, and Festive Arsa. Sealed fresh in airtight PET jars and shipped pan-India." />
+  <link rel="icon" href="./images/logo.jpg" />
+
+  <!-- Editorial Serif + Clean Modern Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            terracotta: '#B53824',
+            terracottaDark: '#8C2717',
+            saffron: '#D48A1E',
+            cream: '#FAF5EC',
+            sand: '#F2E9DC',
+            espresso: '#15110E',
+            espressoSoft: '#211A16',
+            forest: '#2D6A4F',
+            wine: '#7A2048',
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', 'sans-serif'],
+            display: ['"Fraunces"', 'Georgia', '"Times New Roman"', 'serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="stylesheet" href="./styles.css?v=7" />
+</head>
+<body class="bg-cream text-[#1B1613] antialiased selection:bg-saffron/30 selection:text-[#1B1613]">
+
+  <!-- Top Announcement Bar -->
+  <div id="announcementBar" class="bg-espresso text-[#F5EDE1] text-[11px] sm:text-xs py-2 px-4 text-center font-medium tracking-wide">
+    <span>Free shipping on orders above ₹499</span>
+    <span class="mx-2 text-saffron">•</span>
+    <span>Use code <strong class="text-saffron font-semibold">RAIGARH10</strong> for 10% off</span>
+    <span class="hidden sm:inline mx-2 text-saffron">•</span>
+    <span class="hidden sm:inline">Small-batch Raigarh kitchen</span>
+  </div>
+
+  <!-- Sticky Glass Navbar -->
+  <header id="storeHeader" class="sticky top-0 z-40 glass-nav">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-[72px] flex items-center justify-between gap-4">
+      <a href="#top" id="brandHomeLink" class="flex items-center gap-2.5 group shrink-0">
+        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-full overflow-hidden border border-stone-300/70 bg-[#FAF5EC] shadow-sm">
+          <img src="./images/logo.jpg" alt="SwadGarh Crest" class="w-full h-full object-cover object-top scale-110 transition-transform duration-300 group-hover:scale-125" />
+        </div>
+        <div class="leading-tight">
+          <span class="font-display font-semibold text-lg sm:text-xl text-terracotta tracking-tight block">SwadGarh</span>
+          <span class="text-[10px] uppercase tracking-[0.18em] text-[#6B5D54] block -mt-0.5">Raigarh, CG</span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-[#4A3E36]">
+        <a href="#spotlight" class="hover:text-terracotta transition-colors">Spotlight</a>
+        <a href="#collection" class="hover:text-terracotta transition-colors">Snacks</a>
+        <a href="#craft" class="hover:text-terracotta transition-colors">Our Craft</a>
+        <a href="#combo" class="hover:text-terracotta transition-colors">Build a Box</a>
+        <a href="#compare" class="hover:text-terracotta transition-colors">Compare</a>
+        <a href="#reviews" class="hover:text-terracotta transition-colors">Reviews</a>
+      </nav>
+
+      <div class="flex items-center gap-2 sm:gap-2.5">
+        <a href="https://www.instagram.com/swadgarh/" target="_blank" rel="noopener noreferrer" aria-label="Follow SwadGarh on Instagram" title="Instagram @swadgarh" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-full border border-stone-300/80 bg-white/70 hover:bg-white text-xs font-semibold text-[#3C312B] transition-colors">
+          <i data-lucide="instagram" class="w-3.5 h-3.5 text-[#E1306C]"></i>
+          <span class="hidden lg:inline">@swadgarh</span>
+        </a>
+
+        <button id="openBagBtn" type="button" class="relative inline-flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-full bg-espresso hover:bg-terracotta text-cream text-xs sm:text-sm font-semibold transition-colors cursor-pointer shadow-sm">
+          <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+          <span>Bag</span>
+          <span id="bagCountBadge" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-saffron text-espresso text-[11px] font-bold">0</span>
+        </button>
+
+        <button id="mobileMenuBtn" type="button" aria-label="Toggle navigation menu" class="md:hidden p-2 rounded-full border border-stone-300/80 bg-white/70 text-[#2E2621] cursor-pointer">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav Drawer -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-stone-200/80 bg-cream/95 backdrop-blur-lg px-4 py-4">
+      <div class="grid grid-cols-2 gap-2 text-sm font-medium text-[#3C312B]">
+        <a href="#spotlight" class="mobile-nav-link px-3 py-2.5 rounded-xl bg-white/70 hover:bg-white">Spotlight</a>
+        <a href="#collection" class="mobile-nav-link px-3 py-2.5 rounded-xl bg-white/70 hover:bg-white">Shop Snacks</a>
+        <a href="#craft" class="mobile-nav-link px-3 py-2.5 rounded-xl bg-white/70 hover:bg-white">Our Craft</a>
+        <a href="#combo" class="mobile-nav-link px-3 py-2.5 rounded-xl bg-white/70 hover:bg-white">Build a Box</a>
+        <a href="#compare" class="mobile-nav-link px-3 py-2.5 rounded-xl bg-white/70 hover:bg-white">Compare</a>
+        <a href="#reviews" class="mobile-nav-link px-3 py-2.5 rounded-xl bg-white/70 hover:bg-white">Reviews</a>
+        <a href="https://www.instagram.com/swadgarh/" target="_blank" rel="noopener noreferrer" class="mobile-nav-link col-span-2 px-3 py-2.5 rounded-xl bg-white/80 hover:bg-white flex items-center justify-center gap-2 text-[#E1306C] font-semibold">
+          <i data-lucide="instagram" class="w-4 h-4"></i> Follow @swadgarh on Instagram
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== STOREFRONT VIEW ==================== -->
+  <main id="storefrontView">
+
+    <!-- HERO SECTION -->
+    <section id="top" class="relative overflow-hidden grain-surface bg-cream">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-10 sm:pt-12 sm:pb-16 lg:pt-16 lg:pb-24">
+        <div class="grid lg:grid-cols-12 gap-5 sm:gap-8 lg:gap-12 items-center">
+          <!-- Copy Column (second on mobile so product photo shows FIRST) -->
+          <div class="order-2 lg:order-1 lg:col-span-6 space-y-4 sm:space-y-6 relative z-10">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sand border border-stone-300/70 text-[10px] sm:text-xs font-semibold uppercase tracking-[0.14em] text-terracotta">
+              <span class="veg-mark" aria-hidden="true"></span>
+              <span>Handcrafted in Raigarh, Chhattisgarh</span>
+            </div>
+
+            <h1 class="font-display text-3xl sm:text-5xl lg:text-[62px] font-semibold tracking-tight leading-[1.06] text-[#1B1613]">
+              Chhattisgarhi crunch, <span class="text-terracotta italic font-medium">sealed fresh</span> for every chai break.
+            </h1>
+
+            <p class="text-sm sm:text-lg text-[#564A42] leading-relaxed max-w-xl">
+              From golden besan <strong class="text-[#1B1613]">Thethari</strong> loops to sesame-crusted <strong class="text-[#1B1613]">Jaggery Khurmi</strong>, flaky <strong class="text-[#1B1613]">Saloni</strong>, and festive <strong class="text-[#1B1613]">Arsa</strong>—made in small batches with fresh groundnut oil and packed in airtight jars.
+            </p>
+
+            <!-- Trust Chips -->
+            <div class="flex flex-wrap gap-1.5 sm:gap-2 pt-0.5">
+              <span class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full bg-white border border-stone-200 text-[11px] sm:text-xs font-semibold text-[#3C312B] shadow-sm">
+                <i data-lucide="leaf" class="w-3.5 h-3.5 text-forest"></i> Zero Palm Oil
+              </span>
+              <span class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full bg-white border border-stone-200 text-[11px] sm:text-xs font-semibold text-[#3C312B] shadow-sm">
+                <i data-lucide="flame" class="w-3.5 h-3.5 text-terracotta"></i> Fresh Small Batches
+              </span>
+              <span class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full bg-white border border-stone-200 text-[11px] sm:text-xs font-semibold text-[#3C312B] shadow-sm">
+                <i data-lucide="shield-check" class="w-3.5 h-3.5 text-saffron"></i> Airtight PET Jars
+              </span>
+              <span class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full bg-white border border-stone-200 text-[11px] sm:text-xs font-semibold text-[#3C312B] shadow-sm">
+                <i data-lucide="truck" class="w-3.5 h-3.5 text-espresso"></i> Pan-India Shipping
+              </span>
+            </div>
+
+            <!-- CTAs -->
+            <div class="flex flex-wrap items-center gap-2.5 sm:gap-3 pt-1">
+              <button id="heroShopAllBtn" type="button" class="inline-flex items-center gap-2 px-5 sm:px-6 py-3 sm:py-3.5 rounded-full bg-terracotta hover:bg-terracottaDark text-white font-semibold text-sm sm:text-base shadow-lg shadow-terracotta/25 transition-all hover:-translate-y-0.5 cursor-pointer">
+                <span>Add 4-Pack Box · ₹515</span>
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </button>
+              <a href="#collection" class="inline-flex items-center gap-2 px-5 sm:px-6 py-3 sm:py-3.5 rounded-full border border-[#1B1613]/20 bg-white/80 hover:bg-white text-[#1B1613] font-semibold text-sm sm:text-base transition-all">
+                Explore All 4 Jars
+              </a>
+            </div>
+
+            <!-- Quick Proof Stats -->
+            <div class="flex items-center gap-5 sm:gap-8 pt-3 text-sm border-t border-stone-300/60">
+              <div>
+                <p id="heroRatingStat" class="font-display font-semibold text-lg sm:text-2xl text-[#1B1613]">5.0/5</p>
+                <p class="text-[11px] sm:text-xs text-[#6B5D54]">Customer Rating</p>
+              </div>
+              <div class="h-8 w-px bg-stone-300/80"></div>
+              <div>
+                <p class="font-display font-semibold text-lg sm:text-2xl text-[#1B1613]">45–90d</p>
+                <p class="text-[11px] sm:text-xs text-[#6B5D54]">Natural Shelf Life</p>
+              </div>
+              <div class="h-8 w-px bg-stone-300/80"></div>
+              <div>
+                <p class="font-display font-semibold text-lg sm:text-2xl text-[#1B1613]">15% Off</p>
+                <p class="text-[11px] sm:text-xs text-[#6B5D54]">On Any 2+ Jar Box</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Visual Column (FIRST on mobile so products show immediately!) -->
+          <div class="order-1 lg:order-2 lg:col-span-6 relative">
+            <div class="relative rounded-2xl sm:rounded-[28px] overflow-hidden shadow-xl sm:shadow-2xl shadow-stone-900/20 border border-white/80 bg-espresso aspect-[16/9]">
+              <img id="heroMainImg" src="./images/craft.jpg" alt="SwadGarh four flagship Chhattisgarhi snack jars" class="hero-media w-full h-full object-contain bg-[#2A1D15]" />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/5 to-transparent"></div>
+              <div class="absolute bottom-3 left-3.5 right-3.5 sm:bottom-6 sm:left-6 sm:right-6 flex items-end justify-between gap-3">
+                <div class="text-white">
+                  <p class="text-[10px] sm:text-[11px] uppercase tracking-[0.16em] text-saffron font-semibold">The Complete Pantry</p>
+                  <p class="font-display text-sm sm:text-2xl font-semibold">2 Savory • 2 Traditional Sweet</p>
+                </div>
+                <span class="shrink-0 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full bg-cream/95 text-espresso text-[11px] sm:text-xs font-bold shadow">From ₹69</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Heritage diamond band matching jar labels -->
+      <div class="heritage-band" aria-hidden="true"></div>
+    </section>
+
+    <!-- SPOTLIGHT SECTION (Dark Espresso Heritage Theme — NO meters) -->
+    <section id="spotlight" class="bg-espresso text-cream py-16 sm:py-24 relative overflow-hidden">
+      <div class="absolute -top-32 -right-32 w-96 h-96 rounded-full bg-terracotta/20 blur-3xl pointer-events-none"></div>
+      <div class="absolute -bottom-32 -left-32 w-96 h-96 rounded-full bg-saffron/15 blur-3xl pointer-events-none"></div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 reveal">
+          <div>
+            <p class="text-xs uppercase tracking-[0.18em] text-saffron font-semibold mb-2">Flavor Spotlight</p>
+            <h2 class="font-display text-3xl sm:text-5xl font-semibold tracking-tight leading-tight">
+              Four flavors. <span class="text-gold-gradient italic font-medium">Zero shortcuts.</span>
+            </h2>
+          </div>
+
+          <!-- Tabs -->
+          <div id="spotlightTabs" class="flex items-center gap-1.5 p-1.5 rounded-full bg-white/10 border border-white/10 overflow-x-auto no-scrollbar max-w-full">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center bg-espressoSoft/90 border border-white/10 rounded-[28px] p-5 sm:p-8 lg:p-10 reveal">
+          <!-- Photo -->
+          <div class="lg:col-span-6">
+            <div class="relative rounded-2xl overflow-hidden bg-black/30 aspect-[4/3] border border-white/10">
+              <img id="spotlightImg" src="./images/thethari.jpg" alt="Classic Thethari" class="spotlight-img w-full h-full object-cover" />
+              <span id="spotlightBadge" class="absolute top-4 left-4 px-3 py-1 rounded-full bg-cream/95 text-espresso text-xs font-bold shadow">Signature Savory</span>
+            </div>
+          </div>
+
+          <!-- Details (no meters!) -->
+          <div class="lg:col-span-6 space-y-6">
+            <div>
+              <p id="spotlightSubtitle" class="text-xs uppercase tracking-[0.16em] text-saffron font-semibold mb-1.5"></p>
+              <h3 id="spotlightTitle" class="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-white"></h3>
+              <p id="spotlightDesc" class="mt-3 text-sm sm:text-base text-stone-300 leading-relaxed"></p>
+            </div>
+
+            <!-- Pairing & Ingredient Highlights -->
+            <div class="grid sm:grid-cols-2 gap-3">
+              <div class="p-4 rounded-2xl bg-white/5 border border-white/10">
+                <p class="text-[11px] uppercase tracking-[0.14em] text-saffron font-semibold flex items-center gap-1.5 mb-1">
+                  <i data-lucide="cup-soda" class="w-3.5 h-3.5"></i> Best Paired With
+                </p>
+                <p id="spotlightPairing" class="text-xs sm:text-sm text-stone-200 leading-relaxed"></p>
+              </div>
+              <div class="p-4 rounded-2xl bg-white/5 border border-white/10">
+                <p class="text-[11px] uppercase tracking-[0.14em] text-saffron font-semibold flex items-center gap-1.5 mb-1">
+                  <i data-lucide="clock" class="w-3.5 h-3.5"></i> Shelf Life
+                </p>
+                <p id="spotlightShelf" class="text-xs sm:text-sm text-stone-200 leading-relaxed"></p>
+              </div>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-white/5 border border-white/10 text-xs text-stone-300 flex items-start gap-2.5">
+              <i data-lucide="check-circle-2" class="w-4 h-4 text-saffron shrink-0 mt-0.5"></i>
+              <span id="spotlightHealth"></span>
+            </div>
+
+            <!-- Size Selector + CTA -->
+            <div class="space-y-3 pt-1">
+              <p class="text-xs uppercase tracking-[0.14em] text-stone-400 font-semibold">Select Jar Size</p>
+              <div id="spotlightSizeGroup" class="grid grid-cols-3 gap-2.5">
+                <!-- Rendered by JS -->
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-4 pt-2 border-t border-white/10">
+              <div>
+                <p class="text-[11px] uppercase tracking-[0.12em] text-stone-400">Jar Price</p>
+                <p id="spotlightPrice" class="font-display text-3xl font-semibold text-white">₹149</p>
+              </div>
+              <div class="flex items-center gap-2.5">
+                <button id="spotlightQvBtn" type="button" class="px-4 py-3 rounded-full border border-white/25 hover:border-white text-sm font-semibold text-white transition-colors cursor-pointer">
+                  Ingredients
+                </button>
+                <button id="spotlightAddBtn" type="button" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-saffron hover:bg-[#e59b2d] text-espresso font-bold text-sm transition-all cursor-pointer shadow-lg shadow-saffron/20">
+                  <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+                  <span>Add to Bag</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COLLECTION / SKU GRID -->
+    <section id="collection" class="py-16 sm:py-24 bg-cream">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-10 reveal">
+          <div>
+            <p class="text-xs uppercase tracking-[0.18em] text-terracotta font-semibold mb-2">The Lineup</p>
+            <h2 class="font-display text-3xl sm:text-5xl font-semibold tracking-tight text-[#1B1613]">
+              Two savory. Two sweet.
+            </h2>
+          </div>
+
+          <div id="collectionFilters" class="inline-flex items-center gap-1.5 p-1.5 rounded-full bg-sand border border-stone-300/60 self-start">
+            <button type="button" data-filter="all" class="filter-btn px-4 py-1.5 rounded-full text-xs font-semibold cursor-pointer transition-all bg-espresso text-cream">All (4)</button>
+            <button type="button" data-filter="savory" class="filter-btn px-4 py-1.5 rounded-full text-xs font-semibold cursor-pointer transition-all text-[#4A3E36] hover:text-[#1B1613]">Savory (2)</button>
+            <button type="button" data-filter="sweet" class="filter-btn px-4 py-1.5 rounded-full text-xs font-semibold cursor-pointer transition-all text-[#4A3E36] hover:text-[#1B1613]">Sweet (2)</button>
+          </div>
+        </div>
+
+        <div id="skuGrid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 reveal">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- CRAFT / STORYTELLING SECTION -->
+    <section id="craft" class="py-16 sm:py-24 bg-white border-y border-stone-200/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+          <div class="lg:col-span-6 reveal">
+            <div class="relative rounded-[28px] overflow-hidden shadow-xl border border-stone-200/80">
+              <img src="./images/thethari.jpg" alt="Brass bowl of Classic Thethari beside airtight SwadGarh jar" class="w-full h-full object-cover aspect-[4/3]" />
+              <div class="absolute inset-x-0 bottom-0 p-5 bg-gradient-to-t from-black/70 via-black/25 to-transparent text-white">
+                <p class="font-display text-xl font-semibold">From our Raigarh kitchen to your table.</p>
+                <p class="text-xs text-stone-200 mt-0.5">Packed within hours of cooling so every bite stays khasta.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 space-y-6 reveal">
+            <div>
+              <p class="text-xs uppercase tracking-[0.18em] text-terracotta font-semibold mb-2">Designed for Freshness</p>
+              <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight leading-tight text-[#1B1613]">
+                Traditional Raigarh recipes. Modern pantry craft.
+              </h2>
+            </div>
+
+            <div id="craftPillars" class="space-y-4">
+              <!-- Rendered by JS -->
+            </div>
+
+            <div class="flex flex-wrap gap-3 pt-2 text-xs font-semibold text-[#4A3E36]">
+              <span class="px-3.5 py-2 rounded-full bg-cream border border-stone-200/80 flex items-center gap-1.5">
+                <span class="veg-mark" aria-hidden="true"></span> 100% Vegetarian Kitchen
+              </span>
+              <span class="px-3.5 py-2 rounded-full bg-cream border border-stone-200/80 flex items-center gap-1.5">
+                <i data-lucide="map-pin" class="w-3.5 h-3.5 text-terracotta"></i> Made in Raigarh, CG
+              </span>
+              <span class="px-3.5 py-2 rounded-full bg-cream border border-stone-200/80 flex items-center gap-1.5">
+                <i data-lucide="recycle" class="w-3.5 h-3.5 text-forest"></i> Reusable Food-Grade Jars
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BUILD YOUR BOX (COMBO BUILDER) -->
+    <section id="combo" class="py-16 sm:py-24 bg-espresso text-cream relative overflow-hidden">
+      <div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: radial-gradient(#D48A1E 1px, transparent 1px); background-size: 26px 26px;"></div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="grid lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-5 space-y-5 reveal">
+            <p class="text-xs uppercase tracking-[0.18em] text-saffron font-semibold">Bundle &amp; Save 15%</p>
+            <h2 class="font-display text-3xl sm:text-5xl font-semibold tracking-tight leading-tight">
+              Build your SwadGarh Box.
+            </h2>
+            <p class="text-sm sm:text-base text-stone-300 leading-relaxed">
+              Mix any 2 or more 200g jars and unlock an instant <strong class="text-saffron">15% bundle discount</strong>—ideal for family tea-time or gifting a taste of Chhattisgarh.
+            </p>
+
+            <div class="flex flex-wrap gap-2.5 pt-1">
+              <button id="presetDuoBtn" type="button" class="px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-semibold text-white transition-colors cursor-pointer">
+                Classic Duo (Thethari + Khurmi)
+              </button>
+              <button id="presetAll4Btn" type="button" class="px-4 py-2 rounded-full bg-saffron/20 hover:bg-saffron/30 border border-saffron/50 text-xs font-semibold text-saffron transition-colors cursor-pointer">
+                Complete 4-Pack Box
+              </button>
+            </div>
+
+            <!-- Live Thumbnail Strip -->
+            <div class="pt-3">
+              <p class="text-[11px] uppercase tracking-[0.14em] text-stone-400 mb-2">In your box</p>
+              <div id="comboPreviewStrip" class="flex items-center gap-2.5 min-h-[56px]">
+                <!-- Rendered by JS -->
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 reveal">
+            <div class="rounded-[28px] bg-espressoSoft border border-white/10 p-5 sm:p-8 shadow-2xl space-y-6">
+              <div class="flex items-center justify-between gap-4">
+                <h3 class="font-display text-xl sm:text-2xl font-semibold text-white">Choose 200g Jars</h3>
+                <span id="comboSelectedCount" class="px-3 py-1 rounded-full bg-white/10 text-xs font-semibold text-saffron">2 selected</span>
+              </div>
+
+              <div id="comboOptions" class="grid sm:grid-cols-2 gap-3">
+                <!-- Rendered by JS -->
+              </div>
+
+              <div class="rounded-2xl bg-black/30 border border-white/10 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                  <p id="comboSavingsLabel" class="text-xs font-semibold text-saffron mb-1">15% Bundle Discount Applied</p>
+                  <div class="flex items-baseline gap-2.5">
+                    <span id="comboFinalPrice" class="font-display text-3xl font-semibold text-white">₹253</span>
+                    <span id="comboOriginalPrice" class="text-sm text-stone-400 line-through">₹298</span>
+                  </div>
+                </div>
+                <button id="addComboBtn" type="button" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-saffron hover:bg-[#e59b2d] text-espresso font-bold text-sm transition-all cursor-pointer">
+                  <i data-lucide="gift" class="w-4 h-4"></i>
+                  <span>Add Box to Bag</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CLEAN COMPARISON TABLE (NO meters) -->
+    <section id="compare" class="py-16 sm:py-24 bg-white border-b border-stone-200/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-10 reveal">
+          <p class="text-xs uppercase tracking-[0.18em] text-terracotta font-semibold mb-2">Compare the Lineup</p>
+          <h2 class="font-display text-3xl sm:text-5xl font-semibold tracking-tight text-[#1B1613]">
+            Which SwadGarh is right for you?
+          </h2>
+        </div>
+
+        <div class="overflow-x-auto rounded-[24px] border border-stone-200 shadow-sm bg-cream/40 reveal">
+          <table class="w-full text-left border-collapse min-w-[680px]">
+            <thead>
+              <tr class="bg-sand/80 border-b border-stone-200">
+                <th class="py-4 px-5 text-xs uppercase tracking-[0.14em] font-bold text-[#5D5149]">Attribute</th>
+                <th class="py-4 px-5 font-display text-base font-semibold text-terracotta">Classic Thethari</th>
+                <th class="py-4 px-5 font-display text-base font-semibold text-[#9F6612]">Jaggery Khurmi</th>
+                <th class="py-4 px-5 font-display text-base font-semibold text-forest">Crispy Saloni</th>
+                <th class="py-4 px-5 font-display text-base font-semibold text-wine">Festive Arsa</th>
+              </tr>
+            </thead>
+            <tbody id="compareTableBody" class="divide-y divide-stone-200/80 text-sm">
+              <!-- Rendered by JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- CUSTOMER REVIEWS -->
+    <section id="reviews" class="py-16 sm:py-24 bg-cream">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 reveal">
+          <div>
+            <p class="text-xs uppercase tracking-[0.18em] text-terracotta font-semibold mb-2">Customer Love</p>
+            <h2 class="font-display text-3xl sm:text-5xl font-semibold tracking-tight text-[#1B1613]">
+              Loved from Raigarh to Bengaluru.
+            </h2>
+            <div class="flex items-center gap-2.5 mt-3 text-sm text-[#4A3E36]">
+              <span id="reviewsStars" class="text-saffron tracking-wider text-base">★★★★★</span>
+              <strong id="avgRatingText" class="text-[#1B1613]">5.0 / 5</strong>
+              <span class="text-stone-400">•</span>
+              <span id="reviewCountText">4 customer notes</span>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5 self-start md:self-auto">
+            <a href="https://www.instagram.com/swadgarh/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-[#E1306C]/30 bg-white hover:bg-[#E1306C] hover:text-white text-[#E1306C] text-sm font-semibold transition-colors">
+              <i data-lucide="instagram" class="w-4 h-4"></i>
+              <span>@swadgarh</span>
+            </a>
+            <button id="toggleReviewFormBtn" type="button" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-[#1B1613]/20 bg-white hover:bg-espresso hover:text-cream text-sm font-semibold transition-colors cursor-pointer">
+              <i data-lucide="pen-line" class="w-4 h-4"></i>
+              <span>Write a Review</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Review Submission Form -->
+        <div id="reviewFormWrap" class="hidden mb-10 rounded-[24px] bg-white border border-stone-200 p-6 sm:p-8 shadow-sm">
+          <h3 class="font-display text-xl font-semibold mb-4">Share your SwadGarh note</h3>
+          <form id="reviewForm" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <input id="revName" required placeholder="Your name" class="px-4 py-2.5 rounded-xl border border-stone-300 bg-cream/50 text-sm focus:outline-none focus:ring-2 focus:ring-terracotta/40" />
+            <input id="revCity" required placeholder="City (e.g. Raipur, CG)" class="px-4 py-2.5 rounded-xl border border-stone-300 bg-cream/50 text-sm focus:outline-none focus:ring-2 focus:ring-terracotta/40" />
+            <select id="revProduct" class="px-4 py-2.5 rounded-xl border border-stone-300 bg-cream/50 text-sm focus:outline-none focus:ring-2 focus:ring-terracotta/40">
+              <option value="Classic Thethari">Classic Thethari</option>
+              <option value="Jaggery Khurmi">Jaggery Khurmi</option>
+              <option value="Crispy Saloni">Crispy Saloni</option>
+              <option value="Festive Arsa">Festive Arsa</option>
+              <option value="SwadGarh Combo Box">SwadGarh Combo Box</option>
+            </select>
+            <select id="revRating" class="px-4 py-2.5 rounded-xl border border-stone-300 bg-cream/50 text-sm focus:outline-none focus:ring-2 focus:ring-terracotta/40">
+              <option value="5">★★★★★ (5/5)</option>
+              <option value="4">★★★★☆ (4/5)</option>
+              <option value="3">★★★☆☆ (3/5)</option>
+            </select>
+            <textarea id="revText" required rows="2" placeholder="How did it taste with chai?" class="sm:col-span-2 lg:col-span-4 px-4 py-2.5 rounded-xl border border-stone-300 bg-cream/50 text-sm focus:outline-none focus:ring-2 focus:ring-terracotta/40"></textarea>
+            <div class="sm:col-span-2 lg:col-span-4 flex items-center gap-3">
+              <button type="submit" class="px-6 py-2.5 rounded-full bg-terracotta hover:bg-terracottaDark text-white text-sm font-semibold cursor-pointer transition-colors">Submit Review</button>
+              <button id="cancelReviewBtn" type="button" class="px-5 py-2.5 rounded-full border border-stone-300 text-sm font-medium text-[#564A42] hover:bg-sand cursor-pointer">Cancel</button>
+            </div>
+          </form>
+        </div>
+
+        <div id="reviewsGrid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 reveal">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Heritage Divider Band -->
+    <div class="heritage-band" aria-hidden="true"></div>
+
+    <!-- FOOTER -->
+    <footer class="bg-espresso text-stone-300 py-14">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid sm:grid-cols-2 lg:grid-cols-4 gap-10">
+        <div class="space-y-4">
+          <div class="flex items-center gap-3">
+            <img src="./images/logo.jpg" alt="SwadGarh" class="w-11 h-11 rounded-full object-cover object-top bg-cream border border-white/15" />
+            <div>
+              <p class="font-display text-xl font-semibold text-white">SwadGarh</p>
+              <p class="text-[11px] uppercase tracking-[0.16em] text-saffron">Raigarh, Chhattisgarh</p>
+            </div>
+          </div>
+          <p class="text-xs leading-relaxed text-stone-400">
+            Authentic Chhattisgarhi tea-time snacks handcrafted in small batches and shipped crisp across India.
+          </p>
+        </div>
+
+        <div>
+          <p class="text-xs uppercase tracking-[0.16em] font-semibold text-white mb-3">Shop</p>
+          <ul class="space-y-2 text-sm text-stone-400">
+            <li><a href="#spotlight" class="hover:text-saffron transition-colors">Flavor Spotlight</a></li>
+            <li><a href="#collection" class="hover:text-saffron transition-colors">All 4 Snacks</a></li>
+            <li><a href="#combo" class="hover:text-saffron transition-colors">Build Your Box (15% Off)</a></li>
+            <li><a href="#compare" class="hover:text-saffron transition-colors">Compare Lineup</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <p class="text-xs uppercase tracking-[0.16em] font-semibold text-white mb-3">Promise</p>
+          <ul class="space-y-2 text-sm text-stone-400">
+            <li>100% Vegetarian Kitchen</li>
+            <li>Zero Palm Oil &amp; Preservatives</li>
+            <li>Airtight Reusable PET Jars</li>
+            <li>Free Shipping Above ₹499</li>
+          </ul>
+        </div>
+
+        <div class="space-y-3">
+          <p class="text-xs uppercase tracking-[0.16em] font-semibold text-white">Order Support</p>
+          <p class="text-sm text-stone-400">Questions, bulk gifting, or wedding hampers? Reach us directly on WhatsApp or Instagram.</p>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button id="footerWaBtn" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#25D366] hover:bg-[#1fb959] text-espresso font-bold text-xs cursor-pointer transition-colors">
+              <i data-lucide="message-circle" class="w-4 h-4"></i>
+              <span>Chat on WhatsApp</span>
+            </button>
+            <a href="https://www.instagram.com/swadgarh/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white/10 hover:bg-[#E1306C] border border-white/15 text-white font-bold text-xs transition-colors">
+              <i data-lucide="instagram" class="w-4 h-4"></i>
+              <span>@swadgarh</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-10 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-stone-500">
+        <p>© 2026 SwadGarh • Handcrafted in Raigarh, Chhattisgarh <span id="footerFssai" class="hidden"></span></p>
+        <p>swadgarh.in • <a href="https://www.instagram.com/swadgarh/" target="_blank" rel="noopener noreferrer" class="hover:text-saffron transition-colors">instagram.com/swadgarh</a> • Pan-India Delivery • <button id="openAdminBtn" type="button" class="inline-flex items-center gap-1 text-stone-500 hover:text-saffron transition-colors cursor-pointer"><i data-lucide="lock" class="w-3 h-3"></i><span>Admin</span></button></p>
+      </div>
+    </footer>
+  </main>
+
+  <!-- ==================== ADMIN PANEL VIEW ==================== -->
+  <section id="adminView" class="hidden min-h-screen bg-[#F4EFE7] pb-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-8">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <p class="text-xs uppercase tracking-[0.18em] text-terracotta font-semibold mb-1">SwadGarh Operations</p>
+          <h1 class="font-display text-3xl sm:text-4xl font-semibold text-[#1B1613]">Orders &amp; Inventory Panel</h1>
+        </div>
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button id="adminAddOrderBtn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-terracotta hover:bg-terracottaDark text-white text-xs font-semibold cursor-pointer">
+            <i data-lucide="plus" class="w-4 h-4"></i> Manual Order
+          </button>
+          <button id="adminExportCsvBtn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full border border-stone-300 bg-white hover:bg-sand text-xs font-semibold text-[#1B1613] cursor-pointer">
+            <i data-lucide="download" class="w-4 h-4"></i> Export CSV
+          </button>
+          <button id="adminLogoutBtn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full border border-terracotta/30 bg-white hover:bg-terracotta hover:text-white text-xs font-semibold text-terracotta cursor-pointer transition-colors">
+            <i data-lucide="log-out" class="w-4 h-4"></i> Logout
+          </button>
+          <button id="backToStoreBtn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-espresso hover:bg-black text-cream text-xs font-semibold cursor-pointer">
+            <i data-lucide="arrow-left" class="w-4 h-4"></i> Storefront
+          </button>
+        </div>
+      </div>
+
+      <!-- KPIs -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="rounded-2xl bg-white border border-stone-200 p-5">
+          <p class="text-xs uppercase tracking-[0.12em] text-[#6B5D54] font-semibold">Total Orders</p>
+          <p id="kpiTotalOrders" class="font-display text-3xl font-semibold text-[#1B1613] mt-1">0</p>
+        </div>
+        <div class="rounded-2xl bg-white border border-stone-200 p-5">
+          <p class="text-xs uppercase tracking-[0.12em] text-[#6B5D54] font-semibold">Revenue (Verified)</p>
+          <p id="kpiRevenue" class="font-display text-3xl font-semibold text-terracotta mt-1">₹0</p>
+          <p id="kpiRevenueNote" class="text-[11px] text-[#6B5D54] mt-0.5"></p>
+        </div>
+        <div class="rounded-2xl bg-white border border-stone-200 p-5">
+          <p class="text-xs uppercase tracking-[0.12em] text-[#6B5D54] font-semibold">Pending Dispatch</p>
+          <p id="kpiPending" class="font-display text-3xl font-semibold text-[#9F6612] mt-1">0</p>
+        </div>
+        <div class="rounded-2xl bg-white border border-stone-200 p-5">
+          <p class="text-xs uppercase tracking-[0.12em] text-[#6B5D54] font-semibold">Delivered</p>
+          <p id="kpiDelivered" class="font-display text-3xl font-semibold text-forest mt-1">0</p>
+        </div>
+      </div>
+
+      <!-- Admin Tabs -->
+      <div class="inline-flex gap-1.5 p-1.5 rounded-full bg-white border border-stone-200">
+        <button id="tabOrdersBtn" type="button" class="px-5 py-2 rounded-full text-xs font-semibold bg-espresso text-cream cursor-pointer">Orders</button>
+        <button id="tabInventoryBtn" type="button" class="px-5 py-2 rounded-full text-xs font-semibold text-[#4A3E36] hover:text-[#1B1613] cursor-pointer">Settings &amp; Inventory</button>
+      </div>
+
+      <!-- Orders Tab -->
+      <div id="adminOrdersTab" class="space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div id="adminStatusFilters" class="flex flex-wrap gap-1.5">
+            <!-- Rendered by JS -->
+          </div>
+          <div class="relative w-full sm:w-72">
+            <i data-lucide="search" class="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+            <input id="adminSearchInput" placeholder="Search order ID, name, city..." class="w-full pl-10 pr-4 py-2 rounded-full border border-stone-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-terracotta/40" />
+          </div>
+        </div>
+
+        <div class="rounded-2xl bg-white border border-stone-200 overflow-x-auto shadow-sm">
+          <table class="w-full text-left border-collapse min-w-[760px]">
+            <thead>
+              <tr class="bg-sand/70 border-b border-stone-200 text-[11px] uppercase tracking-[0.12em] text-[#5D5149]">
+                <th class="py-3.5 px-4">Order</th>
+                <th class="py-3.5 px-4">Customer</th>
+                <th class="py-3.5 px-4">Channel / Payment</th>
+                <th class="py-3.5 px-4">Items</th>
+                <th class="py-3.5 px-4">Total</th>
+                <th class="py-3.5 px-4">Status</th>
+                <th class="py-3.5 px-4 text-right">Slip</th>
+              </tr>
+            </thead>
+            <tbody id="adminOrdersBody" class="divide-y divide-stone-200/70 text-sm">
+              <!-- Rendered by JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Inventory Tab -->
+      <div id="adminInventoryTab" class="hidden space-y-6">
+        <div class="grid lg:grid-cols-2 gap-5">
+          <div class="rounded-2xl bg-white border border-stone-200 p-6">
+            <h3 class="font-display text-lg font-semibold mb-1">WhatsApp Order Number</h3>
+            <p class="text-xs text-[#6B5D54] mb-4">Customer checkout and chat buttons open WhatsApp to this 10-digit Indian number.</p>
+            <form id="waNumberForm" class="flex flex-wrap items-center gap-3">
+              <span class="px-3 py-2 rounded-xl bg-sand text-sm font-semibold text-[#4A3E36]">+91</span>
+              <input id="waNumberInput" type="tel" required placeholder="9827729224" class="px-4 py-2 rounded-xl border border-stone-300 bg-cream/40 text-sm w-48 focus:outline-none focus:ring-2 focus:ring-terracotta/40" />
+              <button type="submit" class="px-5 py-2 rounded-full bg-espresso hover:bg-terracotta text-cream text-xs font-semibold cursor-pointer transition-colors">Save Number</button>
+            </form>
+          </div>
+
+          <div class="rounded-2xl bg-white border border-stone-200 p-6">
+            <h3 class="font-display text-lg font-semibold mb-1">Admin Login Credentials</h3>
+            <p class="text-xs text-[#6B5D54] mb-4">Update your username and password for this browser. For live production security, connect backend auth (e.g. Supabase).</p>
+            <form id="adminAuthForm" class="flex flex-wrap items-center gap-2.5">
+              <input id="authNewUser" required placeholder="Username" class="px-3.5 py-2 rounded-xl border border-stone-300 bg-cream/40 text-sm w-36 focus:outline-none focus:ring-2 focus:ring-terracotta/40" />
+              <input id="authNewPass" type="password" minlength="4" required placeholder="New password (4+ chars)" class="px-3.5 py-2 rounded-xl border border-stone-300 bg-cream/40 text-sm flex-1 min-w-[160px] focus:outline-none focus:ring-2 focus:ring-terracotta/40" />
+              <button type="submit" class="px-5 py-2 rounded-full bg-terracotta hover:bg-terracottaDark text-white text-xs font-semibold cursor-pointer transition-colors">Update Login</button>
+            </form>
+          </div>
+
+          <div class="rounded-2xl bg-white border border-stone-200 p-6 lg:col-span-2 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h3 class="font-display text-lg font-semibold mb-1">Payment Settings (UPI &amp; Cash on Delivery)</h3>
+                <p class="text-xs text-[#6B5D54]">Customers pay directly into this UPI ID using QR scan or PhonePe/GPay/Paytm (zero gateway fees). Toggle COD on or off anytime.</p>
+              </div>
+              <label class="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-full bg-cream border border-stone-200 text-xs font-semibold text-[#1B1613] cursor-pointer shrink-0">
+                <input id="codEnabledInput" type="checkbox" class="w-4 h-4 accent-terracotta cursor-pointer" />
+                <span id="codStatusLabel">COD Enabled</span>
+              </label>
+            </div>
+            <form id="upiForm" class="flex flex-wrap items-center gap-3">
+              <input id="upiIdInput" required placeholder="e.g. 9827729224@ybl" class="px-4 py-2 rounded-xl border border-stone-300 bg-cream/40 text-sm w-56 focus:outline-none focus:ring-2 focus:ring-terracotta/40" />
+              <input id="upiNameInput" required placeholder="Payee Name (SwadGarh)" class="px-4 py-2 rounded-xl border border-stone-300 bg-cream/40 text-sm w-44 focus:outline-none focus:ring-2 focus:ring-terracotta/40" />
+              <input id="fssaiInput" maxlength="20" placeholder="FSSAI No. (optional)" class="px-4 py-2 rounded-xl border border-stone-300 bg-cream/40 text-sm w-48 focus:outline-none focus:ring-2 focus:ring-terracotta/40" />
+              <button type="submit" class="px-5 py-2 rounded-full bg-espresso hover:bg-terracotta text-cream text-xs font-semibold cursor-pointer transition-colors">Save Settings</button>
+            </form>
+          </div>
+
+          <div class="rounded-2xl bg-white border border-stone-200 p-6 lg:col-span-2 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 class="font-display text-lg font-semibold">General Sale / Discount Offer (Storewide)</h3>
+                <p class="text-xs text-[#6B5D54]">Turn this ON to show cut MRP price + sale price + <strong>% OFF</strong> directly beside every product price on the storefront (e.g. 20%, 40%, 50% off).</p>
+              </div>
+              <label class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-cream border border-stone-200 text-xs font-semibold text-[#1B1613] cursor-pointer shrink-0">
+                <input id="storeOfferEnabledInput" type="checkbox" class="w-4 h-4 accent-terracotta cursor-pointer" />
+                <span id="storeOfferStatusLabel">Offer Off</span>
+              </label>
+            </div>
+            <form id="storeOfferForm" class="flex flex-wrap items-end gap-3">
+              <div>
+                <label for="storeOfferPercentInput" class="block text-[11px] font-semibold text-[#5D5149] mb-1">Discount (%)</label>
+                <input id="storeOfferPercentInput" type="number" min="1" max="90" value="20" required class="px-3.5 py-2 rounded-xl border border-stone-300 bg-cream/40 text-sm w-28 focus:outline-none focus:ring-2 focus:ring-terracotta/40" />
+              </div>
+              <div class="flex-1 min-w-[180px]">
+                <label for="storeOfferLabelInput" class="block text-[11px] font-semibold text-[#5D5149] mb-1">Offer Name (optional)</label>
+                <input id="storeOfferLabelInput" maxlength="24" placeholder="e.g. Festive Sale" class="w-full px-3.5 py-2 rounded-xl border border-stone-300 bg-cream/40 text-sm focus:outline-none focus:ring-2 focus:ring-terracotta/40" />
+              </div>
+              <button type="submit" class="px-5 py-2.5 rounded-full bg-terracotta hover:bg-terracottaDark text-white text-xs font-bold cursor-pointer transition-colors shrink-0">Save Sale Offer</button>
+            </form>
+          </div>
+
+          <div class="rounded-2xl bg-white border border-stone-200 p-6 lg:col-span-2">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div>
+                <h3 class="font-display text-lg font-semibold">Top Offer / Announcement Bar</h3>
+                <p class="text-xs text-[#6B5D54]">Edit the offer strip shown at the top of the website, or toggle it off anytime. Separate parts with •</p>
+              </div>
+              <label class="inline-flex items-center gap-2 text-xs font-semibold text-[#3C312B] cursor-pointer">
+                <input id="announceEnabledInput" type="checkbox" class="w-4 h-4 accent-terracotta cursor-pointer" />
+                <span>Show Bar</span>
+              </label>
+            </div>
+            <form id="announcementForm" class="flex flex-col sm:flex-row gap-2.5">
+              <input id="announceTextInput" placeholder="e.g. Festive Offer: 15% off on 4-Pack Box • Free shipping above ₹499" class="flex-1 px-4 py-2.5 rounded-xl border border-stone-300 bg-cream/40 text-sm focus:outline-none focus:ring-2 focus:ring-terracotta/40" />
+              <button type="submit" class="px-5 py-2.5 rounded-full bg-espresso hover:bg-terracotta text-cream text-xs font-semibold cursor-pointer transition-colors shrink-0">Save Offer</button>
+            </form>
+          </div>
+
+          <div class="rounded-2xl bg-white border border-stone-200 p-6 lg:col-span-2 space-y-5">
+            <div>
+              <h3 class="font-display text-lg font-semibold">Coupon Code Generator</h3>
+              <p class="text-xs text-[#6B5D54]">Create discount codes and choose how many days each coupon stays active. Expired or paused codes are automatically blocked at checkout.</p>
+            </div>
+
+            <form id="couponForm" class="grid sm:grid-cols-2 lg:grid-cols-5 gap-3">
+              <div>
+                <label for="couponCodeInput" class="block text-[11px] font-semibold text-[#5D5149] mb-1">Coupon Code</label>
+                <input id="couponCodeInput" required maxlength="20" placeholder="e.g. DIWALI15" class="w-full px-3.5 py-2 rounded-xl border border-stone-300 bg-cream/40 text-sm uppercase tracking-wider focus:outline-none focus:ring-2 focus:ring-terracotta/40" />
+              </div>
+              <div>
+                <label for="couponPercentInput" class="block text-[11px] font-semibold text-[#5D5149] mb-1">Discount (%)</label>
+                <input id="couponPercentInput" type="number" min="1" max="90" value="10" required class="w-full px-3.5 py-2 rounded-xl border border-stone-300 bg-cream/40 text-sm focus:outline-none focus:ring-2 focus:ring-terracotta/40" />
+              </div>
+              <div>
+                <label for="couponDaysInput" class="block text-[11px] font-semibold text-[#5D5149] mb-1">Valid for (Days)</label>
+                <input id="couponDaysInput" type="number" min="1" max="365" value="7" required class="w-full px-3.5 py-2 rounded-xl border border-stone-300 bg-cream/40 text-sm focus:outline-none focus:ring-2 focus:ring-terracotta/40" />
+              </div>
+              <div>
+                <label for="couponMinOrderInput" class="block text-[11px] font-semibold text-[#5D5149] mb-1">Min Order (₹)</label>
+                <input id="couponMinOrderInput" type="number" min="0" value="0" class="w-full px-3.5 py-2 rounded-xl border border-stone-300 bg-cream/40 text-sm focus:outline-none focus:ring-2 focus:ring-terracotta/40" />
+              </div>
+              <div class="flex items-end">
+                <button type="submit" class="w-full py-2.5 rounded-full bg-terracotta hover:bg-terracottaDark text-white text-xs font-bold cursor-pointer transition-colors">Create Coupon</button>
+              </div>
+            </form>
+
+            <div id="adminCouponsList" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 pt-2 border-t border-stone-200/70">
+              <!-- Rendered by JS -->
+            </div>
+          </div>
+        </div>
+
+        <div id="adminInventoryGrid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== MOBILE STICKY QUICK-ADD BAR ==================== -->
+  <div id="mobileStickyBar" class="md:hidden fixed inset-x-0 bottom-0 z-30 bg-cream/95 backdrop-blur-lg border-t border-stone-300/70 px-4 py-3 flex items-center justify-between gap-3 translate-y-full transition-transform duration-300">
+    <div class="min-w-0">
+      <p class="text-xs font-bold text-[#1B1613] truncate">Classic Thethari · 200g</p>
+      <p class="text-[11px] text-[#6B5D54]">₹149 • Free shipping ₹499+</p>
+    </div>
+    <button id="stickyQuickAddBtn" type="button" class="shrink-0 inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-terracotta text-white text-xs font-bold shadow cursor-pointer">
+      <i data-lucide="plus" class="w-3.5 h-3.5"></i> Add Jar
+    </button>
+  </div>
+
+  <!-- ==================== SLIDE-OUT BAG DRAWER ==================== -->
+  <div id="bagDrawerWrap" class="hidden fixed inset-0 z-50">
+    <div id="bagBackdrop" class="modal-backdrop absolute inset-0 bg-black/50 backdrop-blur-[2px] opacity-0"></div>
+    <aside id="bagPanel" class="drawer-panel absolute top-0 right-0 h-full w-full max-w-md bg-cream shadow-2xl flex flex-col translate-x-full">
+      <div class="px-5 py-4 border-b border-stone-200 flex items-center justify-between bg-white">
+        <div class="flex items-center gap-2">
+          <i data-lucide="shopping-bag" class="w-5 h-5 text-terracotta"></i>
+          <h2 class="font-display text-xl font-semibold">Your Bag</h2>
+          <span id="drawerCountLabel" class="text-xs text-[#6B5D54]">(0)</span>
+        </div>
+        <button id="closeBagBtn" type="button" aria-label="Close bag" class="p-2 rounded-full hover:bg-sand cursor-pointer">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Free Shipping Progress -->
+      <div class="px-5 py-3 bg-sand/70 border-b border-stone-200">
+        <p id="shippingMsg" class="text-xs font-semibold text-[#3C312B] mb-2">Add ₹499 for free Pan-India shipping</p>
+        <div class="h-1.5 rounded-full bg-stone-300/70 overflow-hidden">
+          <div id="shippingBar" class="h-full bg-terracotta rounded-full transition-all duration-500" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- Items -->
+      <div id="bagItemsList" class="flex-1 overflow-y-auto px-5 py-4 space-y-3">
+        <!-- Rendered by JS -->
+      </div>
+
+      <!-- Footer -->
+      <div class="border-t border-stone-200 bg-white px-5 py-4 space-y-3">
+        <form id="promoForm" class="flex gap-2">
+          <input id="promoInput" placeholder="Enter coupon code" class="flex-1 px-3.5 py-2 rounded-xl border border-stone-300 text-xs uppercase tracking-wider focus:outline-none focus:ring-2 focus:ring-terracotta/40" />
+          <button type="submit" class="px-4 py-2 rounded-xl bg-espresso text-cream text-xs font-semibold cursor-pointer hover:bg-terracotta transition-colors">Apply</button>
+          <button id="removePromoBtn" type="button" class="hidden px-3 py-2 rounded-xl border border-stone-300 text-xs font-semibold text-[#564A42] hover:bg-sand cursor-pointer">Clear</button>
+        </form>
+        <p id="promoFeedback" class="text-[11px] min-h-[14px] text-[#6B5D54]"></p>
+
+        <div class="space-y-1.5 text-sm pt-1 border-t border-stone-200/80">
+          <div class="flex justify-between text-[#564A42]">
+            <span>Subtotal</span>
+            <span id="bagSubtotal">₹0</span>
+          </div>
+          <div id="bagDiscountRow" class="hidden">
+            <div class="flex justify-between text-forest font-medium">
+              <span id="bagDiscountLabel">Promo Discount</span>
+              <span id="bagDiscount">-₹0</span>
+            </div>
+          </div>
+          <div class="flex justify-between text-[#564A42]">
+            <span>Shipping</span>
+            <span id="bagShipping">₹0</span>
+          </div>
+          <div class="flex justify-between font-bold text-base text-[#1B1613] pt-1.5 border-t border-stone-200/80">
+            <span>Total</span>
+            <span id="bagTotal">₹0</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5 pt-1">
+          <button id="bagWhatsappBtn" type="button" class="inline-flex items-center justify-center gap-1.5 py-3 rounded-full bg-[#25D366] hover:bg-[#1fb959] text-espresso font-bold text-xs cursor-pointer transition-colors">
+            <i data-lucide="message-circle" class="w-4 h-4"></i> WhatsApp
+          </button>
+          <button id="checkoutBtn" type="button" class="inline-flex items-center justify-center gap-1.5 py-3 rounded-full bg-terracotta hover:bg-terracottaDark text-white font-bold text-xs cursor-pointer transition-colors">
+            <span>Checkout</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ==================== QUICK VIEW MODAL ==================== -->
+  <div id="quickViewModal" role="dialog" aria-modal="true" aria-labelledby="qvTitle" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/65 backdrop-blur-sm">
+    <div class="bg-cream rounded-[28px] max-w-4xl w-full max-h-[92vh] overflow-y-auto shadow-2xl border border-stone-200 grid md:grid-cols-12 relative">
+      <button id="closeQvBtn" type="button" aria-label="Close quick view" class="absolute top-3.5 right-3.5 z-10 p-2 rounded-full bg-white/95 hover:bg-sand text-[#1B1613] shadow cursor-pointer border border-stone-200">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+      <div class="md:col-span-7 relative bg-[#EFE6D8] flex items-center justify-center p-4 sm:p-6">
+        <img id="qvImg" src="./images/thethari.jpg" alt="" class="w-full h-auto max-h-[70vh] object-contain rounded-2xl shadow-md" />
+        <span id="qvTag" class="absolute top-6 left-6 px-3 py-1 rounded-full bg-cream/95 text-espresso text-[11px] font-bold shadow"></span>
+      </div>
+      <div class="md:col-span-5 p-6 sm:p-7 space-y-4 flex flex-col justify-center">
+        <div class="pr-8">
+          <h3 id="qvTitle" class="font-display text-2xl font-semibold text-[#1B1613]"></h3>
+          <p id="qvSub" class="text-xs uppercase tracking-[0.14em] text-terracotta font-semibold mt-0.5"></p>
+        </div>
+        <p id="qvDesc" class="text-sm text-[#564A42] leading-relaxed"></p>
+        <div class="space-y-2 text-xs bg-white rounded-xl p-3.5 border border-stone-200">
+          <p><strong class="text-[#1B1613]">Ingredients:</strong> <span id="qvIngredients" class="text-[#564A42]"></span></p>
+          <p><strong class="text-[#1B1613]">Shelf Life:</strong> <span id="qvShelf" class="text-[#564A42]"></span></p>
+          <p><strong class="text-[#1B1613]">Best With:</strong> <span id="qvPairing" class="text-[#564A42]"></span></p>
+        </div>
+        <div id="qvSizes" class="grid grid-cols-3 gap-2"></div>
+        <div class="flex items-center justify-between pt-2 border-t border-stone-200">
+          <span id="qvPrice" class="font-display text-2xl font-semibold text-[#1B1613]"></span>
+          <button id="qvAddBtn" type="button" class="px-5 py-2.5 rounded-full bg-terracotta hover:bg-terracottaDark text-white text-xs font-bold cursor-pointer">Add to Bag</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== CHECKOUT MODAL (2-COLUMN — ALL VISIBLE WITHOUT SCROLLING) ==================== -->
+  <div id="checkoutModal" role="dialog" aria-modal="true" aria-label="Express Checkout" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/60 backdrop-blur-sm">
+    <div class="bg-cream rounded-[28px] max-w-3xl w-full max-h-[94vh] overflow-y-auto p-5 sm:p-7 shadow-2xl border border-stone-200">
+      <div id="checkoutFormWrap">
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <h3 class="font-display text-2xl font-semibold text-[#1B1613]">Express Checkout</h3>
+            <p class="text-[11px] text-[#6B5D54]">Enter delivery details and complete UPI payment or COD.</p>
+          </div>
+          <button id="cancelCheckoutBtn" type="button" aria-label="Close checkout" class="p-2 rounded-full hover:bg-sand cursor-pointer">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+
+        <form id="checkoutForm" class="grid md:grid-cols-12 gap-5 items-start">
+          <!-- Left: Delivery Details -->
+          <div class="md:col-span-5 space-y-3">
+            <div>
+              <label for="coName" class="block text-[11px] font-semibold text-[#5D5149] mb-1">Full Name</label>
+              <input id="coName" required placeholder="e.g. Ankit Sharma" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-terracotta/40" />
+            </div>
+            <div>
+              <label for="coPhone" class="block text-[11px] font-semibold text-[#5D5149] mb-1">Phone Number (10 digits)</label>
+              <input id="coPhone" type="tel" required placeholder="e.g. 98261 44102" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-terracotta/40" />
+            </div>
+            <div class="grid grid-cols-5 gap-2.5">
+              <div class="col-span-3">
+                <label for="coCity" class="block text-[11px] font-semibold text-[#5D5149] mb-1">City &amp; State</label>
+                <input id="coCity" required placeholder="e.g. Raigarh, CG" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-terracotta/40" />
+              </div>
+              <div class="col-span-2">
+                <label for="coPincode" class="block text-[11px] font-semibold text-[#5D5149] mb-1">Pin Code</label>
+                <input id="coPincode" type="text" inputmode="numeric" maxlength="6" required placeholder="496001" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-sm tracking-wider focus:outline-none focus:ring-2 focus:ring-terracotta/40" />
+              </div>
+            </div>
+            <div>
+              <label for="coAddress" class="block text-[11px] font-semibold text-[#5D5149] mb-1">Full Delivery Address</label>
+              <textarea id="coAddress" required rows="2" placeholder="House / Flat / Street / Landmark" class="w-full px-3.5 py-2 rounded-xl border border-stone-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-terracotta/40"></textarea>
+            </div>
+            <div>
+              <label for="coPayment" class="block text-[11px] font-semibold text-[#5D5149] mb-1">Payment Mode</label>
+              <select id="coPayment" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-sm font-medium focus:outline-none focus:ring-2 focus:ring-terracotta/40">
+                <option value="UPI">UPI Direct (GPay / PhonePe / Paytm)</option>
+                <option id="coCodOption" value="COD">Cash on Delivery (COD)</option>
+              </select>
+              <p id="coCodPausedNote" class="hidden mt-1.5 text-[11px] font-semibold text-terracotta bg-terracotta/10 px-3 py-1.5 rounded-xl">Prepaid UPI orders only — COD is currently turned off.</p>
+            </div>
+            <p id="coPhoneError" class="hidden text-[11px] font-semibold text-terracotta bg-terracotta/10 px-3 py-1.5 rounded-xl">Enter a valid 10-digit Indian phone number.</p>
+            <p id="coPincodeError" class="hidden text-[11px] font-semibold text-terracotta bg-terracotta/10 px-3 py-1.5 rounded-xl">Enter a valid 6-digit Indian Pin Code (e.g. 496001).</p>
+          </div>
+
+          <!-- Right: Payment QR + Screenshot Upload + UTR + Submit -->
+          <div class="md:col-span-7 space-y-3">
+            <div id="coUpiBox" class="rounded-2xl bg-white border border-stone-200 p-4 space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <p class="text-xs font-bold uppercase tracking-wider text-terracotta">Pay via UPI</p>
+                <span id="coUpiAmount" class="text-base font-bold text-[#1B1613]">₹0</span>
+              </div>
+              <div class="flex items-center gap-3.5">
+                <div class="p-1.5 rounded-xl bg-white border border-stone-200 shrink-0 text-center">
+                  <img id="coUpiQrImg" alt="UPI Payment QR Code" class="w-24 h-24 sm:w-28 sm:h-28 object-contain" />
+                  <p id="coQrFallback" class="hidden w-24 h-24 sm:w-28 sm:h-28 flex items-center justify-center text-[10px] text-[#6B5D54] leading-tight p-1 bg-sand/60 rounded-lg">QR offline — copy UPI ID</p>
+                </div>
+                <div class="space-y-2 flex-1 min-w-0">
+                  <div>
+                    <p class="text-[11px] text-[#6B5D54]">UPI ID (copy or scan QR)</p>
+                    <div class="flex flex-wrap items-center gap-1.5 mt-0.5">
+                      <code id="coUpiIdText" class="text-xs font-bold text-[#1B1613] bg-sand px-2.5 py-1 rounded-lg select-all">9827729224@ybl</code>
+                      <button id="coCopyUpiBtn" type="button" class="px-2.5 py-1 rounded-lg border border-stone-300 hover:bg-sand text-[11px] font-semibold cursor-pointer">Copy</button>
+                    </div>
+                  </div>
+                  <a id="coUpiAppLink" href="#" class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-full bg-espresso hover:bg-terracotta text-cream text-xs font-bold transition-colors">
+                    <i data-lucide="smartphone" class="w-3.5 h-3.5"></i>
+                    <span>Pay via UPI App</span>
+                  </a>
+                </div>
+              </div>
+
+              <!-- Prominently Styled Screenshot Upload Dropzone -->
+              <div class="space-y-2.5 pt-2.5 border-t border-stone-200/80">
+                <div>
+                  <p class="text-[11px] font-bold text-[#1B1613] mb-1">Option 1: Upload Payment Screenshot <span class="text-forest font-semibold">(Easiest)</span></p>
+                  <label for="coScreenshotInput" class="flex items-center justify-center gap-2 w-full py-2.5 px-3 rounded-xl border-2 border-dashed border-terracotta/45 bg-cream/60 hover:bg-sand/70 text-xs font-semibold text-terracotta cursor-pointer transition-colors">
+                    <i data-lucide="upload" class="w-4 h-4"></i>
+                    <span id="coScreenshotBtnText">Choose Payment Screenshot</span>
+                  </label>
+                  <input id="coScreenshotInput" type="file" accept="image/*" class="sr-only" />
+                  <div id="coScreenshotPreviewWrap" class="hidden mt-2">
+                    <div class="flex items-center justify-between gap-2.5 p-2 rounded-xl bg-cream border border-stone-200">
+                      <div class="flex items-center gap-2.5 min-w-0">
+                        <img id="coScreenshotPreview" alt="Payment screenshot preview" class="w-11 h-11 rounded-lg object-cover border border-stone-200 shrink-0" />
+                        <span id="coScreenshotName" class="text-[11px] text-[#3C312B] font-medium truncate">Screenshot attached</span>
+                      </div>
+                      <button id="coClearScreenshotBtn" type="button" class="px-2.5 py-1 rounded-full border border-stone-300 bg-white text-[11px] font-semibold hover:bg-sand cursor-pointer shrink-0">Remove</button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="flex items-center gap-2 text-[10px] uppercase tracking-widest text-stone-400 font-bold">
+                  <span class="flex-1 h-px bg-stone-200"></span>
+                  <span>OR</span>
+                  <span class="flex-1 h-px bg-stone-200"></span>
+                </div>
+
+                <div>
+                  <label for="coUtr" class="block text-[11px] font-bold text-[#1B1613] mb-1">Option 2: 12-digit UTR / UPI Transaction ID</label>
+                  <input id="coUtr" maxlength="36" placeholder="e.g. 412345678901 or PhonePe/GPay Txn ID" class="w-full px-3.5 py-2 rounded-xl border border-stone-300 bg-cream/40 text-xs focus:outline-none focus:ring-2 focus:ring-terracotta/40" />
+                </div>
+
+                <p id="coUtrError" class="hidden text-[11px] font-semibold text-terracotta bg-terracotta/10 px-3 py-1.5 rounded-xl">Please upload a payment screenshot OR enter a valid 12-digit UTR / UPI Transaction ID.</p>
+              </div>
+            </div>
+
+            <button id="coTotalBtn" type="submit" class="w-full py-3.5 rounded-full bg-terracotta hover:bg-terracottaDark text-white font-bold text-sm cursor-pointer transition-colors shadow-lg shadow-terracotta/20">Place Order</button>
+          </div>
+        </form>
+      </div>
+
+      <div id="checkoutSuccessWrap" class="hidden text-center space-y-4 py-4">
+        <div class="w-14 h-14 mx-auto rounded-full bg-forest/15 text-forest flex items-center justify-center">
+          <i data-lucide="check" class="w-7 h-7"></i>
+        </div>
+        <h3 id="checkoutSuccessTitle" class="font-display text-2xl font-semibold">Order Received!</h3>
+        <p id="checkoutSummaryText" class="text-sm text-[#564A42] leading-relaxed"></p>
+        <div class="flex flex-wrap justify-center gap-2.5 pt-2">
+          <button id="sendOrderWaBtn" type="button" class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-[#25D366] hover:bg-[#1fb959] text-espresso text-xs font-bold cursor-pointer transition-colors">
+            <i data-lucide="message-circle" class="w-4 h-4"></i> Send on WhatsApp
+          </button>
+          <button id="closeCheckoutBtn" type="button" class="px-5 py-2.5 rounded-full border border-stone-300 bg-white text-xs font-semibold cursor-pointer">Continue Shopping</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== ORDER SLIP MODAL ==================== -->
+  <div id="orderDetailModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm overflow-y-auto">
+    <div id="orderSlipSheet" class="bg-white rounded-2xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl border border-stone-300 text-[#1B1613] my-auto">
+      <!-- Slip Header -->
+      <div class="flex items-start justify-between gap-4 pb-4 border-b-2 border-[#1B1613]">
+        <div class="flex items-center gap-3.5">
+          <img src="./images/logo.jpg" alt="SwadGarh" class="w-12 h-12 rounded-full object-cover object-top border border-stone-300 shrink-0" />
+          <div>
+            <p class="font-display text-2xl font-bold leading-none text-terracotta">SwadGarh</p>
+            <p class="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#4A3E36] mt-1">Handcrafted Chhattisgarhi Snacks</p>
+            <p class="text-[11px] text-[#6B5D54]">Raigarh, Chhattisgarh 496001 • swadgarh.in • @swadgarh</p>
+            <p id="odSellerPhone" class="text-[11px] text-[#6B5D54]">WhatsApp: +91 9827729224</p>
+            <p id="odSellerFssai" class="hidden text-[11px] font-semibold text-[#4A3E36]"></p>
+          </div>
+        </div>
+        <div class="text-right shrink-0">
+          <div class="flex items-center justify-end gap-2">
+            <span class="inline-block px-2.5 py-1 bg-[#1B1613] text-white text-[10px] font-bold uppercase tracking-[0.14em] rounded">Dispatch Slip</span>
+            <button id="closeOdBtn" type="button" aria-label="Close slip" class="p-1 rounded-full hover:bg-sand cursor-pointer print:hidden">
+              <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+          </div>
+          <p id="odId" class="font-display text-xl font-bold mt-1.5"></p>
+          <p id="odDate" class="text-[11px] text-[#6B5D54]"></p>
+        </div>
+      </div>
+
+      <!-- Ship To & Order Meta -->
+      <div class="grid sm:grid-cols-2 gap-4 py-4 border-b border-stone-300 text-xs">
+        <div class="p-3.5 rounded-lg border border-stone-300 bg-stone-50/70 space-y-1">
+          <p class="text-[10px] uppercase tracking-[0.14em] font-bold text-[#6B5D54]">Deliver To</p>
+          <p id="odCustomer" class="text-sm font-bold text-[#1B1613]"></p>
+          <p id="odAddress" class="text-[#3C312B] leading-relaxed"></p>
+          <p class="font-semibold text-[#1B1613] pt-0.5">Ph: <span id="odPhone"></span></p>
+        </div>
+        <div class="p-3.5 rounded-lg border border-stone-300 bg-stone-50/70 space-y-1.5">
+          <p class="text-[10px] uppercase tracking-[0.14em] font-bold text-[#6B5D54]">Order &amp; Payment Details</p>
+          <div class="flex justify-between gap-2">
+            <span class="text-[#6B5D54]">Channel:</span>
+            <span id="odChannel" class="font-semibold text-[#1B1613]"></span>
+          </div>
+          <div class="flex justify-between gap-2">
+            <span class="text-[#6B5D54]">Status:</span>
+            <span id="odStatus" class="font-semibold text-[#1B1613]"></span>
+          </div>
+          <div class="flex justify-between gap-2">
+            <span class="text-[#6B5D54]">Payment:</span>
+            <span id="odPayment" class="font-semibold text-[#1B1613] text-right"></span>
+          </div>
+          <div class="flex justify-between gap-2">
+            <span class="text-[#6B5D54]">Ship From:</span>
+            <span class="font-semibold text-[#1B1613]">Raigarh, CG</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Itemized Table -->
+      <div class="py-4">
+        <table class="w-full text-left border-collapse text-xs">
+          <thead>
+            <tr class="border-y border-[#1B1613] bg-stone-100 uppercase tracking-[0.08em] text-[10px] text-[#3C312B]">
+              <th class="py-2 px-2 w-8">#</th>
+              <th class="py-2 px-2">Item Description</th>
+              <th class="py-2 px-2">Pack / Size</th>
+              <th class="py-2 px-2 text-center">Qty</th>
+              <th class="py-2 px-2 text-right">Rate</th>
+              <th class="py-2 px-2 text-right">Amount</th>
+            </tr>
+          </thead>
+          <tbody id="odItems" class="divide-y divide-stone-200"></tbody>
+        </table>
+      </div>
+
+      <!-- Totals & Payment Notice -->
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pt-3 border-t-2 border-[#1B1613]">
+        <div id="odPayNotice" class="px-3.5 py-2.5 rounded-lg border border-stone-300 bg-stone-50 text-[11px] font-bold uppercase tracking-wide text-[#1B1613]"></div>
+        <div class="w-full sm:w-60 space-y-1 text-xs">
+          <div class="flex justify-between text-[#564A42]">
+            <span>Items Subtotal</span>
+            <span id="odSubtotal"></span>
+          </div>
+          <div id="odAdjustRow" class="hidden">
+            <div class="flex justify-between text-[#564A42]">
+              <span id="odAdjustLabel">Shipping / Discount</span>
+              <span id="odAdjustVal"></span>
+            </div>
+          </div>
+          <div class="flex justify-between text-base font-bold text-[#1B1613] pt-1.5 border-t border-stone-300">
+            <span>Grand Total</span>
+            <span id="odTotal"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Payment Screenshot Preview (Admin view only — hidden when printing) -->
+      <div id="odScreenshotWrap" class="hidden mt-4 print:hidden">
+        <div class="p-3.5 rounded-xl border border-stone-300 bg-stone-50 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <img id="odScreenshotImg" alt="Customer payment screenshot" class="w-16 h-16 rounded-lg object-cover border border-stone-300 shrink-0" />
+            <div class="text-xs">
+              <p class="font-bold text-[#1B1613]">Payment Screenshot Attached</p>
+              <p class="text-[11px] text-[#6B5D54]">Verify amount &amp; reference before dispatch.</p>
+            </div>
+          </div>
+          <button id="odScreenshotOpenBtn" type="button" class="shrink-0 px-3.5 py-1.5 rounded-full bg-espresso text-cream text-[11px] font-semibold hover:bg-terracotta transition-colors cursor-pointer">View Full</button>
+        </div>
+      </div>
+
+      <!-- Footer Note -->
+      <div class="mt-5 pt-3 border-t border-dashed border-stone-300 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[10px] text-[#6B5D54]">
+        <p><strong>Storage:</strong> Keep jars tightly closed in a cool, dry place. 100% Vegetarian.</p>
+        <p class="font-semibold text-[#3C312B]">Thank you for ordering from SwadGarh!</p>
+      </div>
+
+      <!-- Actions -->
+      <div class="flex gap-2.5 mt-5 print:hidden">
+        <button id="odPrintBtn" type="button" class="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 rounded-full bg-terracotta hover:bg-terracottaDark text-white text-xs font-bold cursor-pointer transition-colors">
+          <i data-lucide="printer" class="w-4 h-4"></i> Print Dispatch Slip
+        </button>
+        <button id="odDoneBtn" type="button" class="flex-1 py-2.5 rounded-full border border-stone-300 hover:bg-sand text-[#1B1613] text-xs font-semibold cursor-pointer">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== IN-PAGE SCREENSHOT LIGHTBOX (Chrome safe — no blocked data: tab) ==================== -->
+  <div id="screenshotLightbox" role="dialog" aria-modal="true" aria-label="Payment screenshot preview" class="hidden fixed inset-0 z-[70] flex items-center justify-center p-4 bg-black/85 backdrop-blur-sm">
+    <div class="relative max-w-2xl w-full flex flex-col items-center gap-3">
+      <button id="closeLightboxBtn" type="button" aria-label="Close screenshot preview" class="self-end p-2 rounded-full bg-white text-[#1B1613] hover:bg-sand shadow cursor-pointer">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+      <img id="lightboxImg" alt="Full payment screenshot" class="max-h-[82vh] w-auto max-w-full rounded-2xl shadow-2xl border border-white/20 bg-white" />
+    </div>
+  </div>
+
+  <!-- ==================== MANUAL ORDER MODAL ==================== -->
+  <div id="manualOrderModal" role="dialog" aria-modal="true" aria-label="Add Manual Order" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+    <div class="bg-cream rounded-[24px] max-w-md w-full max-h-[92vh] overflow-y-auto p-6 shadow-2xl border border-stone-200 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-display text-xl font-semibold">Add Manual Order</h3>
+        <button id="closeManualBtn" type="button" aria-label="Close manual order" class="p-1.5 rounded-full hover:bg-sand cursor-pointer">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <form id="manualOrderForm" class="space-y-3">
+        <input id="moName" required placeholder="Customer Name" class="w-full px-3.5 py-2 rounded-xl border border-stone-300 bg-white text-sm" />
+        <div class="grid grid-cols-2 gap-2.5">
+          <input id="moPhone" type="tel" required placeholder="10-digit Phone" class="px-3.5 py-2 rounded-xl border border-stone-300 bg-white text-sm" />
+          <input id="moCity" required placeholder="City" class="px-3.5 py-2 rounded-xl border border-stone-300 bg-white text-sm" />
+        </div>
+        <input id="moAddress" required placeholder="Delivery Address" class="w-full px-3.5 py-2 rounded-xl border border-stone-300 bg-white text-sm" />
+        <div class="grid grid-cols-3 gap-2.5">
+          <select id="moProduct" class="col-span-2 px-3 py-2 rounded-xl border border-stone-300 bg-white text-sm"></select>
+          <input id="moQty" type="number" min="1" value="1" class="px-3 py-2 rounded-xl border border-stone-300 bg-white text-sm" />
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <select id="moChannel" class="px-3 py-2 rounded-xl border border-stone-300 bg-white text-sm">
+            <option>WhatsApp</option>
+            <option>Instagram DM</option>
+            <option>Phone</option>
+            <option>Website</option>
+          </select>
+          <select id="moPayment" class="px-3 py-2 rounded-xl border border-stone-300 bg-white text-sm">
+            <option>UPI Paid</option>
+            <option>COD</option>
+          </select>
+        </div>
+        <button type="submit" class="w-full py-3 rounded-full bg-terracotta text-white font-bold text-xs cursor-pointer">Save Order</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== ADMIN LOGIN MODAL ==================== -->
+  <div id="adminLoginModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/65 backdrop-blur-sm">
+    <div class="bg-cream rounded-[28px] max-w-sm w-full p-6 sm:p-8 shadow-2xl border border-stone-200 space-y-5">
+      <div class="flex items-start justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <img src="./images/logo.jpg" alt="SwadGarh" class="w-11 h-11 rounded-full object-cover object-top bg-white border border-stone-200" />
+          <div>
+            <p class="text-[11px] uppercase tracking-[0.16em] text-terracotta font-semibold">Protected Area</p>
+            <h3 class="font-display text-2xl font-semibold text-[#1B1613]">Admin Login</h3>
+          </div>
+        </div>
+        <button id="closeAdminLoginBtn" type="button" aria-label="Close login" class="p-1.5 rounded-full hover:bg-sand cursor-pointer">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <form id="adminLoginForm" class="space-y-3.5">
+        <div>
+          <label for="loginUsername" class="block text-xs font-semibold text-[#4A3E36] mb-1">Username</label>
+          <input id="loginUsername" required autocomplete="username" placeholder="admin" class="w-full px-4 py-2.5 rounded-xl border border-stone-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-terracotta/40" />
+        </div>
+        <div>
+          <label for="loginPassword" class="block text-xs font-semibold text-[#4A3E36] mb-1">Password</label>
+          <div class="relative">
+            <input id="loginPassword" type="password" required autocomplete="current-password" placeholder="Enter password" class="w-full px-4 py-2.5 pr-11 rounded-xl border border-stone-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-terracotta/40" />
+            <button id="toggleLoginPassBtn" type="button" aria-label="Toggle password visibility" class="absolute right-3 top-1/2 -translate-y-1/2 text-stone-400 hover:text-[#1B1613] cursor-pointer">
+              <i data-lucide="eye" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+        <p id="adminLoginError" class="hidden text-xs font-semibold text-terracotta bg-terracotta/10 px-3 py-2 rounded-xl"></p>
+        <button type="submit" class="w-full py-3 rounded-full bg-espresso hover:bg-terracotta text-cream font-bold text-sm cursor-pointer transition-colors">
+          Sign In to Admin
+        </button>
+      </form>
+
+      <p class="text-[11px] text-[#6B5D54] leading-relaxed text-center border-t border-stone-200 pt-3">
+        Session locks automatically when you close this tab. For live multi-device orders, connect backend auth (Supabase/Firebase).
+      </p>
+    </div>
+  </div>
+
+  <!-- Floating WhatsApp Button -->
+  <button id="floatingWaBtn" type="button" aria-label="Order on WhatsApp" class="fixed bottom-20 md:bottom-6 right-5 z-30 w-14 h-14 flex items-center justify-center rounded-full bg-[#25D366] hover:bg-[#1fb959] text-espresso shadow-xl shadow-black/25 transition-transform hover:scale-105 cursor-pointer">
+    <i data-lucide="message-circle" class="w-6 h-6"></i>
+  </button>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-24 md:bottom-8 left-1/2 -translate-x-1/2 z-[80] pointer-events-none opacity-0 translate-y-3 transition-all duration-300 max-w-[92vw]">
+    <div class="px-5 py-2.5 rounded-full bg-espresso text-cream text-xs sm:text-sm font-semibold shadow-2xl border border-white/10 flex items-center gap-2 text-center">
+      <i data-lucide="check-circle-2" class="w-4 h-4 text-saffron shrink-0"></i>
+      <span id="toastText">Added to bag</span>
+    </div>
+  </div>
+
+  <script defer src="./js/data.js?v=7"></script>
+  <script defer src="./js/store.js?v=7"></script>
+  <script defer src="./js/admin.js?v=8"></script>
+  <script defer src="./js/app.js?v=7"></script>
+</body>
+</html>
